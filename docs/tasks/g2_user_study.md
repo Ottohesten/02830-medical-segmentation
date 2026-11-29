@@ -220,3 +220,6 @@ A new chat starts by reading this section.)*
   looked at) is not used, and its SUS row is dropped. Primary result stays n = 4; n = 8 reported as post hoc next to it. Next
   action: run P05–P08, then analyze once into
   `results/study_kits/extension_n8/`.
+- 2026-11-29: P05–P08 complete (Rasmus, one computer, in person; first P05 attempt restarted after the practice
+  scan, `excluded/P05_restart_1/`). n = 8 analysis run once into `results/study_kits/extension_n8/`: H1 p = 0.64,
+  not supported (n = 4 locked: p = 0.125). Next action: export SUS form again and add SUS for P05–P08.

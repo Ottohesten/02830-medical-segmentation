@@ -53,6 +53,18 @@ Pilot (T01, 2026-11-03, not analyzed, old scans `study_kits_v1`; source: task do
 - 3 of 6 scans were saved unchanged (0 strokes): case_00259, case_00460, case_00554.
 - Scan 1 got slightly worse (Dice 0.847 → 0.835); scans 5 and 6 improved (0.888 → 0.910, 0.723 → 0.783).
 
+Post hoc extension, n = 8 (decided 2026-11-29 after the first result, so not the primary result; run once on
+2026-11-29 into `results/study_kits/extension_n8/`, same code, config and scans; P05–P08 run by Rasmus on one
+computer, in person, no exclusions):
+
+- **H1, Dice gain per minute:** with 0.0098, without 0.0115; difference −0.0017, CI [−0.0073, 0.0041];
+  r = −0.22; exact Wilcoxon p = 0.64 → not supported. 3 of 8 gained more with the heatmap (P05, P06, P07).
+- **H2, raw NASA-TLX:** 34.4 vs 37.6, difference −3.2, CI [−11.7, 5.3], p = 0.46; not tested (H1 not supported).
+- Exploratory: Dice after 0.852 vs 0.853 (p = 0.38); minutes per scan 1.00 vs 0.97 (p = 0.84).
+- Per participant difference P05–P08: 0.0052, 0.0134, 0.0006, −0.0090.
+- SUS for P05–P08: pending (form export).
+- Session length: P05–P08 took 3–10 minutes per session (mean 0.66 min per scan, vs 1.31 for P01–P04).
+
 ## 3. What it means, and what it does not show
 
 - No sign that the heatmap helps lay people correct faster: all 4 gained less Dice per minute with it, and the
@@ -83,6 +95,8 @@ Already clear from the design and the pilot:
 - Only one pilot (a group member, who knew the project); no second pilot with the final scans and display.
 - 6 scans, all from one dataset (KiTS23) and one model (TotalSegmentator).
 - One round only: no tested version 2 of the interface.
+- The n = 8 extension was decided after the n = 4 result was known, so it is post hoc. Its four sessions were much
+  shorter than the first four (3–10 minutes; see Results).
 
 ## 5. Decisions and rejected alternatives
 
