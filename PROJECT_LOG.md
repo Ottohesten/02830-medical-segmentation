@@ -1963,3 +1963,18 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   finished by today. Next practical improvements: include the file in the four-owner synthesis; review
   Otto's assigned chapter against the cited tables; add actual presentation/group feedback when available.
   The actual group presentation remains pending; this completed notes handoff does not mark it delivered.
+
+## 2026-11-29: G2 results recorded, branches integrated for the report
+
+- `[result]` (G2; analysis run once by Rasmus on 2026-11-24 as locked, recorded here because the log had no entry)
+  Locked analysis of P01–P04, 24 corrected scans, no exclusions: Dice gain per minute 0.0066 with vs 0.0125 without
+  the heatmap, difference −0.0059, 95 % bootstrap CI [−0.0127, −0.0013], rank-biserial r = −1.0, exact Wilcoxon
+  p = 0.125 (the smallest possible with 4 pairs); H1 not supported. Raw NASA-TLX 32.1 vs 34.6, not tested. SUS mean
+  76.3, CI [52.5, 92.5]. `results/study_kits/study_tests.csv`, `study_participants.csv`, `study_sus_summary.csv`.
+- `[result]` (G2) SUS for P05–P08 added to the post hoc n = 8 analysis: mean 73.8, 95 % bootstrap CI [60.6, 85.9],
+  median 81.2 (`results/study_kits/extension_n8/study_sus_summary.csv`). This closes "SUS for P05–P08 still to
+  add" in the G2 entry of 2026-11-29 further up.
+- `[admin]` Branch `bjorn/report-base` = `main` (`b8bfb57`) + `rasmus/user-study` (`0d5c4a7`) + `frederik/g3`
+  (`411128a`), so the four report-note files are complete in one place. One conflict, in PROJECT_OVERVIEW.md (next
+  steps 5–6), resolved by keeping the `main` wording. `uv run pytest` on the merged branch: 265 passed, 6 skipped
+  (MacBook Air, macOS, Python 3.12.15). PROJECT_OVERVIEW.md updated with the G2 status.

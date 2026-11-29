@@ -4,7 +4,9 @@
 reasons behind every choice. Keep it up to date: when something changes, update this file and add a dated entry to
 [PROJECT_LOG.md](PROJECT_LOG.md).
 
-*Last updated: 2026-11-18 (integrated G3 completion and missed-errors fresh results; report notes updated).
+*Last updated: 2026-11-29 (G2 user study done: locked analysis of 4 participants and a post hoc extension to 8; all
+four report-note files are together on `bjorn/report-base`). Before: 2026-11-18 (integrated G3 completion and
+missed-errors fresh results; report notes updated).
 G3 task B is complete and phase 3 was dropped before any run; missed-errors group presentation is pending.*
 
 | | |
@@ -35,7 +37,7 @@ opened, **show where in the scan the AI is unsure**. The goal is the most improv
 | Goal | What | Status (2026-10-19) |
 |---|---|---|
 | **G1** (core) | Rank scans by likely failure, without ground truth | **Done.** Locked and tested once on 80 test scans |
-| **G2** (core) | Review interface with an uncertainty heatmap + user study | Interface and analysis built and tested; **pilot and study not run yet** |
+| **G2** (core) | Review interface with an uncertainty heatmap + user study | **Done** (2026-11-29). Locked analysis of 4 participants (2026-11-24): Dice gain per minute 0.0066 with vs. 0.0125 without the heatmap, exact Wilcoxon p = 0.125; H1 not supported. Post hoc extension to 8 participants: p = 0.64 ([task](docs/tasks/g2_user_study.md)) |
 | **G3** (stretch) | Fine-tune the model on corrections | **Learning curve done** (2026-11-02): 10 corrected scans raise test Dice from 0.870 to 0.94; the queue order is not clearly better than random order (+0.002 Dice, 95 % CI −0.001 to +0.006) ([task](docs/tasks/g3_finetuning.md)) |
 
 ### G1 — how the ranking works and how well it does
@@ -116,6 +118,16 @@ The usual trick (ask several copies of the same model) is impossible because onl
 - Study: each participant corrects 3 scans with and 3 without the heatmap (balanced order, 5 min per scan), then
   fills in NASA-TLX (workload) after each condition. Outcome: (Dice after − Dice before) / minutes, compared with a
   paired Wilcoxon test. At least 16 participants (power simulation); group members only as pilots.
+- **Result (analysis locked 2026-11-18, run once 2026-11-24; 4 lay participants, P01–P04, no exclusions):** Dice gain
+  per minute 0.0066 with the heatmap vs. 0.0125 without; difference −0.0059 (95 % bootstrap CI −0.0127 to −0.0013),
+  all 4 lower with the heatmap, exact Wilcoxon p = 0.125, the smallest possible with 4 pairs. H1 is not supported and
+  the result is descriptive only. Raw NASA-TLX 32.1 vs. 34.6 (not tested). SUS mean 76.3
+  (`results/study_kits/study_tests.csv`, `study_sus_summary.csv`). The target of 16 participants was not reached.
+- Post hoc extension (decided 2026-11-29, after the first result was known; P05–P08, same code, config and scans):
+  with 8 participants the difference is −0.0017 (CI −0.0073 to 0.0041), p = 0.64; SUS mean 73.8
+  (`results/study_kits/extension_n8/`). The locked n = 4 analysis stays the primary result. The four extension
+  sessions were much shorter (mean 0.66 minutes per scan against 1.31). Details and limitations:
+  [docs/report_notes/rasmus_g2_user_study.md](docs/report_notes/rasmus_g2_user_study.md).
 
 ### G3 — learning from corrections
 
@@ -195,7 +207,7 @@ The full working rules (git, branches, locked results, new experiments, what to 
 | 2026-12-02 | Report hand-in (ACM two-column, max 5 pages for 4 people, plus contribution appendix and declaration of generative-AI use) |
 | 2026-12-18 | Defense |
 
-## 6. Next steps (updated 2026-11-18)
+## 6. Next steps (updated 2026-11-29)
 
 1. Send Kristine the three follow-up results (6 mm alone, where 3 mm and 6 mm differ, simulated voxel correction;
    see the log of 2026-10-19) and decide with the group what goes into the report (as exploratory results).
@@ -204,12 +216,14 @@ The full working rules (git, branches, locked results, new experiments, what to 
    [PR #2](https://github.com/Ottohesten/02830-medical-segmentation/pull/2), present the prepared figure to the
    group, and use the saved results for reporting; preserve the lock and do not reopen this pool.
 3. Everyone installs the project and tries the demo (`README.md` → Quick start).
-4. Pilot, choose the heatmap display, lock the analysis plan, recruit 16 participants.
+4. G2 (Rasmus): done (section 2). Pilot 2026-11-03, analysis plan locked 2026-11-18, locked analysis 2026-11-24,
+   post hoc extension 2026-11-29. The raw session folders are in the OneDrive folder `g2_sessions/` (not in git).
 5. G3 (Frederik): done. The learning curve (2026-11-02, section 2;
    [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md)) and task B (2026-11-16); phase 3 dropped before any
    run (2026-11-16). PR #3 is merged into `main`. The predictions are in the
    OneDrive folder "delte store filer" (`g3_pool.zip`, `g3_kits_predictions.zip`; not in git; SHA-256 in the log).
-6. Complete each owner's [report notes](docs/report_notes/README.md) by 2026-11-20 and divide the report
-   sections (the Trello board exists). Otto's robustness/missed-errors notes now include both completed analyses.
+6. Write the report from the four [report notes](docs/report_notes/README.md) (hand-in 2026-12-02) and divide the
+   sections (the Trello board exists). All four files are complete on `bjorn/report-base` (`main` plus
+   `rasmus/user-study` and the last two commits of `frederik/g3`); merge it into `main` by pull request.
 
 Open questions are listed at the bottom of [PROJECT_LOG.md](PROJECT_LOG.md).
