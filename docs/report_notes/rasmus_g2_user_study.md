@@ -62,7 +62,9 @@ computer, in person, no exclusions):
 - **H2, raw NASA-TLX:** 34.4 vs 37.6, difference −3.2, CI [−11.7, 5.3], p = 0.46; not tested (H1 not supported).
 - Exploratory: Dice after 0.852 vs 0.853 (p = 0.38); minutes per scan 1.00 vs 0.97 (p = 0.84).
 - Per participant difference P05–P08: 0.0052, 0.0134, 0.0006, −0.0090.
-- SUS for P05–P08: pending (form export).
+- Exploratory, SUS (n = 8): mean 73.8, 95 % bootstrap CI [60.6, 85.9], median 81.2; P05–P08: 82.5, 62.5, 52.5,
+  87.5 (`extension_n8/study_sus*.csv`). Comments P05–P08: blue marks on the slice bar unclear; bigger brush; a way
+  to select an area instead of filling it; "very nice".
 - Session length: P05–P08 took 3–10 minutes per session (mean 0.66 min per scan, vs 1.31 for P01–P04).
 
 ## 3. What it means, and what it does not show
