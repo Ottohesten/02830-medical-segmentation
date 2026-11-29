@@ -985,7 +985,8 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   "Changes after locking" in `docs/study/analysis_plan.md`.
 - `[decision]` (2026-11-23 21:22, G2, before anyone looked at results) Last session day 2026-11-23 → 2026-11-24: P03 was lost
   to a server stop during scan 6 and could not be finished. Analysis 2026-11-24 evening or 2026-11-25 morning.
-- `[decision]` (2026-11-29 11:57, G2, before any new session) One extra block P05–P08 (the existing P05 + P06–P08). The locked
+- `[decision]` (2026-11-29 11:57, G2, before any new session) One extra block P05–P08, four new participants run by Rasmus on one computer (the earlier P05 from another
+  computer, never looked at, is not used). The locked
   n = 4 result stays primary; the n = 8 analysis is reported as post hoc next to it, because it was decided after
   the first result was known.
 
