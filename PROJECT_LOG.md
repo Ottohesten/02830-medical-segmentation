@@ -989,6 +989,9 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   computer, never looked at, is not used). The locked
   n = 4 result stays primary; the n = 8 analysis is reported as post hoc next to it, because it was decided after
   the first result was known.
+- `[result]` (2026-11-29, G2) P05–P08 run; post hoc n = 8 analysis (`results/study_kits/extension_n8/`): Dice gain
+  per minute 0.0098 with vs 0.0115 without heatmap, difference −0.0017, CI [−0.0073, 0.0041], Wilcoxon p = 0.64,
+  H1 not supported (same conclusion as the locked n = 4, p = 0.125). SUS for P05–P08 still to add.
 
 ## 2026-10-27: G3 phase 2 starts — learning-curve design, merge, Smart App Control blocks torch
 
