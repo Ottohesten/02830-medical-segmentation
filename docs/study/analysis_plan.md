@@ -13,12 +13,13 @@ plan changes after that, except through [Changes after locking](#changes-after-l
 
 | Field | Value |
 |-------|-------|
-| Locked on (date and time) | ____________________ |
-| Locked by | ____________________ |
-| Git commit with the locked plan, code and `configs/study.yaml` | ____________________ |
-| Heatmap display (`study.heatmap_display`, chosen in the pilot) | ____________________ (now: `full`) |
-| Time limit per scan (`study.time_limit_min`) | ____________________ (now: 5 minutes) |
-| Study scans, block A / block B (`manifest.json`) | ____________________ (now: case_00470, case_00259, case_00460 / case_00554, case_00438, case_00426) |
+| Locked on (date and time) | 2026-11-18 11:35 |
+| Locked by | Rasmus |
+| Git commit with the locked plan, code and `configs/study.yaml` | `17286c8e3953` |
+| Heatmap display (`study.heatmap_display`, chosen in the pilot) | `contour` (`top_percent` 10, `contour_margin_mm` 3) |
+| Time limit per scan (`study.time_limit_min`) | 5 minutes |
+| Study scans, block A / block B (`manifest.json`) | `study_kits_v2`: case_00045, case_00406, case_00260 / case_00470, case_00546, case_00184 (practice: case_00236) |
+| Last day of sessions (stopping rule) | 2026-11-23 |
 
 ## Design in short
 
@@ -29,7 +30,8 @@ plan changes after that, except through [Changes after locking](#changes-after-l
   The number in the participant ID sets the type, so we recruit in groups of 4.
 - Time limit per scan (see Lock). When the time is up, the scan is locked and saved as it is.
 - Raw NASA-TLX after each condition block (`study.tlx: after_each_block`).
-- Participants are fellow students, not clinicians. Group members never take part as participants.
+- Participants are lay people without medical imaging training (e.g. students, friends, family) who have not seen
+  the project or the interface; no clinicians or radiographers. Group members never take part as participants.
 
 ## Hypotheses
 
@@ -75,12 +77,26 @@ block. The difference is again with − without.
   - median difference, and the means per condition.
 - **What we can detect:** with 16 participants the test has about 80 % power for a standardized effect
   d_z = 0.8 (mean difference / SD of the differences); d_z = 0.5 would need 36
-  (`results/study_kits/power_needed.csv`; these are assumed effect sizes, not results).
+  (`results/study_kits/power_needed.csv`; these are assumed effect sizes, not results). With 8 participants the
+  power is about 43 % for d_z = 0.8 and 61 % for d_z = 1.0 (`results/study_kits/power_simulation.csv`), so a result
+  that is not significant is weak evidence that the heatmap does not help.
 
 ## Participants and stopping
 
-- **Target: 16 complete participants** (4 complete groups of 4). If there is time before the end of the study weeks,
-  we may add more, but only in complete groups of 4, and the decision is made without looking at any outcome.
+- **Stopping rule (set at the lock):** sessions run until and including the last day in the Lock table. Then the
+  analysis uses only **complete ID blocks** (P01–P04, P05–P08, ...: all four participants of the block complete;
+  `analysis.complete_groups_only`). Each block holds the 4 participant types once, so the conditions stay balanced.
+  Complete participants in an incomplete block are listed in `study_exclusions.csv`. The rule depends only on the
+  date and the IDs, never on results. The original target was 16 participants.
+- **Several experimenters and computers:** each group member who runs sessions gets whole ID blocks (Rasmus
+  P01–P04; the next blocks in the order members ask), so no ID is used twice. Sessions run on the members' own
+  computers, all in Google Chrome with the same commit and `study_kits_v2`. The program logs the browser and window
+  size; the experimenter writes the computer, operating system and input device (trackpad or mouse) in the session
+  log. Because every block runs on one computer and holds all 4 types, and every participant does both conditions
+  on the same computer, computer differences do not favor either condition; they add noise. Reported as a
+  limitation. After the stopping day, all session folders are copied into one `sessions/` folder for the analysis.
+- **At least 8 are needed for a test.** With 4 participants the exact two-sided Wilcoxon test cannot reach
+  p < 0.05 (its smallest possible p-value is 2/16 = 0.125); then all numbers are reported descriptively only.
 - **No interim analysis.** Nobody runs `analyze_study.py` or looks at Dice values of P sessions before the last
   session. The checks after each session (session guide) only look at whether the files exist.
 - The analysis is run **once**, after the last session.
@@ -115,6 +131,9 @@ draw no conclusions from them. Anything not listed here that we look at after se
   two-sided (`study_order.csv`). A large difference would mean the heatmap's effect depends on the order.
 - Per scan: Dice before and after for each scan and condition (`study_scans.csv`), e.g. to show which scans
   gained most from the heatmap.
+- Usability: SUS score (Brooke 1996, [sus.md](sus.md)), asked once at the end of each session, so not split by
+  condition. Mean with 95 % percentile bootstrap interval (seed 42) and median over the analyzed participants
+  (`study_sus.csv`, `study_sus_summary.csv`).
 
 ## Output
 
@@ -129,6 +148,7 @@ draw no conclusions from them. Anything not listed here that we look at after se
 | `study_conditions.csv` | Descriptive numbers per condition |
 | `study_order.csv` | Order check |
 | `study_tlx.csv` | All NASA-TLX answers |
+| `study_sus.csv`, `study_sus_summary.csv` | SUS answers and score per analyzed participant; mean, interval, median |
 | `figures/study_gain_per_min.png` | One line per participant from without to with the heatmap |
 
 ## Changes after locking
@@ -138,4 +158,11 @@ time and reason, and reported in the paper.
 
 | Date and time | What changed | Why | Who |
 |---------------|--------------|-----|-----|
-| | | | |
+| 2026-11-29 11:57, after the first analysis (2026-11-24), before any new session | **Extension: one more block, P05–P08, all four new and run by Rasmus on one computer** with the same commit, config and scans. The earlier P05 (run by a group member on another computer on 2026-11-18; its results never looked at) is not used, because the plan runs each block on one computer; its SUS answer is dropped too (the later P05 row in the form counts). Exactly this one block; no further participants. **The primary result stays the locked analysis of P01–P04.** After P08, the same analysis (same code, tests and rules) is run once on P01–P08 and reported as an additional, post hoc analysis next to the primary one (output `results/study_kits/extension_n8/`). | Four more people became available after the presentation. Collecting more data after seeing a result can bias it (optional stopping), so the decision, the size and the reporting are fixed here before any new session. | Rasmus |
+| 2026-11-29, P05 session, before any extension result | First P05 attempt restarted after the practice scan (no study scan saved); moved to `excluded/P05_restart_1/`, the same ID used for the restart. | Restart before any counted data; same rule as a wrong unused ID noticed before scan 1. | Rasmus |
+| 2026-11-29, SUS export | One SUS row labelled P07 at 16:28:47 is P06's answer (P06 ended 16:27:47, P07 started 16:28:53; the form had no P06 row and two P07 rows). Relabelled to P06 in `sus.csv`; the old 2026-11-18 P05 row dropped as decided. | Typo in the ID field; the timestamps settle it. | Rasmus |
+| 2026-11-18, before P01 (no data yet) | Stopping rule: complete ID blocks instead of "the largest multiple of 4 in ID order"; IDs given out in blocks of 4 per experimenter; sessions on several computers, with computer, OS and input device in the session log; session folders collected in the group's OneDrive. Code: `keep_complete_groups`. | The group decided to run sessions at home on their own computers, which the lock did not foresee. With blocks per experimenter, "the first 4 in ID order" could mix blocks and break the balancing. | Rasmus |
+| 2026-11-23 21:22, before anyone looked at results | Last day of sessions 2026-11-23 → **2026-11-24** (for every experimenter); analysis on 2026-11-24 evening or 2026-11-25 morning. The rest of the stopping rule (complete ID blocks) is unchanged. | P03 was lost to a technical failure: the experimenter's server stopped during scan 6 (2026-11-18), and the participant could not finish (moved to `excluded/P03_stopped/`, ID reused). One extra day lets the block be completed. Decided without looking at any results. | Rasmus |
+| 2026-11-18, after P01 | P01 ran remotely (link to the experimenter's server) in Firefox on Windows 11 with a mouse, not in Chrome. Kept and analyzed as the other participants; the browser is reported. Remote sessions are allowed from now on, but the experimenter checks that the participant uses Google Chrome before the ID is entered. | Decided before anyone looked at P01's results. Firefox is not supported by the interface (painting may not work), so P01's data may understate what he corrected. | Rasmus |
+| 2026-11-18, before P01 | **Version for all sessions:** branch `rasmus/user-study`, commit `42d404d165b8`, with `study_kits_v2`. Commits after it change only documents, never code or config. | One version on every computer. | Rasmus |
+| 2026-11-18, before P01 | Consent form, SUS and session log online (Google Forms, a file on the Mac) instead of on paper; the participant ID is told, not written on a slip. | Practical: nothing is to be printed. Only the session logistics change; the analysis, data rules, code and config are as locked. | Rasmus |

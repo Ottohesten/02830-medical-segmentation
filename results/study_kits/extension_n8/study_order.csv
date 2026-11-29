@@ -1,0 +1,3 @@
+simulated,heatmap_first,n,mean_diff,median_diff,mannwhitney_p
+False,True,4,-0.0067944613446621355,-0.0059464767469351795,0.2
+False,False,4,0.003456270050680791,0.0024587391344296767,0.2

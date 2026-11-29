@@ -1,0 +1,3 @@
+simulated,condition,n_scans,n_timeout,n_unchanged,median_minutes,median_heatmap_visible_share,median_mental,median_physical,median_temporal,median_performance,median_effort,median_frustration,median_raw_tlx
+False,with_heatmap,24,0,1,0.556,0.998977550003054,35.0,22.5,45.0,52.5,30.0,22.5,34.16666666666667
+False,without_heatmap,24,0,0,0.6074166666666667,,42.5,30.0,22.5,45.0,35.0,30.0,36.66666666666667
