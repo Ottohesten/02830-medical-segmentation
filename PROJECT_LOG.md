@@ -965,6 +965,33 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   shared code, shared data or another task (CONTRIBUTING.md, section 5).
 - `[admin]` Large shared data are shared via the group's OneDrive (folder "delte store filer"), not git:
   `kits100.zip` → `data/predictions/kits100/`, `study_kits.zip` → `data/study/study_kits/`.
+- `[decision]` (2026-10-28, G2) Rasmus is the pilot participant (T01) since he has not used the interface; another
+  group member runs the pilot session. Study kits unzipped and checked (tests pass); `docs/tasks/g2_user_study.md`.
+- `[decision]` (2026-11-04, G2) After pilot T01 (2026-11-03) and the display comparison: time limit stays 5 min (no
+  timeouts, all scans under 2 min); heatmap display `contour` (pilot found `full` covering the border and preferred
+  `contour`); mask fill opacity 0.45 → 0.2 (the fill hid the tissue under the mask). Open: are the study scans'
+  errors visible enough (3 of 6 not edited), second pilot T03. P01 waits for the lock. `docs/tasks/g2_user_study.md`.
+- `[decision]` (2026-11-18, G2) New study scans `study_kits_v2` (`selection.dice_max` 0.90 → 0.88, so scans with only
+  thin-edge errors drop out; built by a teammate from the locked kits100 output). One round only (the study is two
+  weeks late; presentation 2026-11-25). SUS added after each session. Stopping rule: sessions until 2026-11-23,
+  analyze the largest multiple of 4 complete participants in ID order; at least 8 are needed for a possible
+  p < 0.05. `docs/tasks/g2_user_study.md`, `docs/study/analysis_plan.md`.
+- `[decision]` (2026-11-18 11:35, G2) Analysis plan locked by Rasmus in commit `17286c8e3953`: `contour`, 5 min,
+  `study_kits_v2`, sessions until 2026-11-23, complete groups of 4. Participants: lay people without medical imaging
+  training who have not seen the project (widened from fellow students before the lock).
+- `[decision]` (2026-11-18, G2, after the lock, before P01, no data) Sessions also on group members' own computers:
+  IDs in blocks of 4 per experimenter, stopping rule = complete ID blocks (keeps the balancing), computer/OS/input
+  logged by hand, session folders in OneDrive `g2_sessions/`, consent and SUS as Google Forms. Recorded under
+  "Changes after locking" in `docs/study/analysis_plan.md`.
+- `[decision]` (2026-11-23 21:22, G2, before anyone looked at results) Last session day 2026-11-23 → 2026-11-24: P03 was lost
+  to a server stop during scan 6 and could not be finished. Analysis 2026-11-24 evening or 2026-11-25 morning.
+- `[decision]` (2026-11-29 11:57, G2, before any new session) One extra block P05–P08, four new participants run by Rasmus on one computer (the earlier P05 from another
+  computer, never looked at, is not used). The locked
+  n = 4 result stays primary; the n = 8 analysis is reported as post hoc next to it, because it was decided after
+  the first result was known.
+- `[result]` (2026-11-29, G2) P05–P08 run; post hoc n = 8 analysis (`results/study_kits/extension_n8/`): Dice gain
+  per minute 0.0098 with vs 0.0115 without heatmap, difference −0.0017, CI [−0.0073, 0.0041], Wilcoxon p = 0.64,
+  H1 not supported (same conclusion as the locked n = 4, p = 0.125). SUS for P05–P08 still to add.
 
 ## 2026-10-27: G3 phase 2 starts — learning-curve design, merge, Smart App Control blocks torch
 
