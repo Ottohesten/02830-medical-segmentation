@@ -215,3 +215,7 @@ A new chat starts by reading this section.)*
   `excluded/P03_stopped/`, ID reused). Last session day moved to 2026-11-24 (analysis plan, "Changes after
   locking"). Next action: run P03 and P04 on 2026-11-24 (server started by Rasmus in his own Terminal); ask about
   P05–P08; analysis 2026-11-24 evening or 2026-11-25 morning.
+- 2026-11-29 11:57: Extension decided before any new session (analysis plan, "Changes after locking"): block P05–P08 = the
+  group member's P05 (OneDrive) + P06–P08. Primary result stays n = 4; n = 8 reported as post hoc next to it. Next
+  action: copy P05 from OneDrive into `data/study/study_kits/sessions/P05/`, run P06–P08, then analyze once into
+  `results/study_kits/extension_n8/`.
