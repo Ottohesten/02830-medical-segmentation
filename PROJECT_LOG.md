@@ -1899,17 +1899,45 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 
 ## Open questions (update when answered, with the date)
 
+Closed 2026-11-30, before writing the report. Each question keeps its original wording; the status says how it
+ended, including what the project did not get to.
+
 - Does G3 become core in response to Kristine's training question? Which cases to correct for training: top of the
   queue, random, or diverse cases? Fine-tune TotalSegmentator or train a smaller model ourselves? Who gets HPC access?
+  - **Status 2026-11-30:** G3 was run as an addition, not as core. TotalSegmentator's 3 mm model was fine-tuned on
+    *k* = 10–100 corrected pool scans, queue order against three random orders (seeds 42–44); diverse selection and
+    training a smaller model were not tried. Training ran on Frederik's RTX 4090 (about 17 h), so the DTU HPC was
+    never used. Result: queue − random +0.0019 [−0.0009, +0.0058], not clearly better
+    ([docs/report_notes/frederik_g3.md](docs/report_notes/frederik_g3.md)).
 - Is a tumor the model leaves out an error or a label-definition difference? Matters for G3.
+  - **Status 2026-11-30:** partly answered, exploratory only. In G3 the queue's early lead on the 11 bad test scans
+    shrinks from +0.071 to +0.016 [−0.003, +0.045] at *k* = 10 when the tumor is left out, so much of it is the model
+    learning our tumor-counts-as-kidney definition. The data cannot fully separate the definition from other
+    features of large-tumor scans (frederik_g3.md).
 - Pilot: which heatmap display mode, and is 5 minutes per scan enough? Then lock the analysis plan.
+  - **Status 2026-11-30:** answered. Pilot T01 (2026-11-03) led to the contour display, mask fill 0.2 and 5 minutes
+    per scan (2026-11-04). Analysis plan locked 2026-11-18 in commit `17286c8`, before P01.
 - Who runs the pilot and sessions; recruit ≥ 16; rooms; fill in `[contact e-mail]` and `[date]` in the consent form;
   where to back up session data.
+  - **Status 2026-11-30:** Rasmus ran the pilot and the study; group members ran sessions from home on their own
+    computers in ID blocks of 4, so no rooms were booked. Consent, SUS and session log were moved online, and the
+    consent form has a contact address. The target of 16 participants was not reached: 8 took part (P01–P04 locked
+    primary analysis, P05–P08 post hoc extension), which is a limitation for the report
+    ([docs/report_notes/rasmus_g2_user_study.md](docs/report_notes/rasmus_g2_user_study.md)).
 - Group confirmation of the plan and of G1 "go".
+  - **Status 2026-11-30:** G1 stayed the primary score through all later work. The locked test on 100 fresh scans
+    (2026-11-04) gave review-AUC 0.921, and no candidate met the improvement criterion
+    ([docs/report_notes/otto_robustness_missed_errors.md](docs/report_notes/otto_robustness_missed_errors.md)).
 - `configs/hpc.yaml` still points to MSD Spleen.
+  - **Status 2026-11-30:** not done. The HPC was never used (G3 trained on a local GPU), so the file was left as it
+    was and is not part of any reported result.
 - KiTS patient units: official case-based data description checked 2026-11-02; the fresh protocol uses case
   independence as a documented assumption. Any contrary identity/overlap evidence must be resolved before opening.
+  - **Status 2026-11-30:** unchanged. No contrary evidence was found; case independence remains a documented
+    assumption and belongs in the report's limitations.
 - Report sections and contribution appendix not divided yet.
+  - **Status 2026-11-30:** each member wrote report notes for their own part in `docs/report_notes/`; the report is
+    drafted from the four files, and each member reviews and is responsible for the sections on their own part.
 
 ## 2026-11-18: missed-errors PR integration with current main
 
