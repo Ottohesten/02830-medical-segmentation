@@ -992,6 +992,10 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 - `[result]` (2026-11-29, G2) P05–P08 run; post hoc n = 8 analysis (`results/study_kits/extension_n8/`): Dice gain
   per minute 0.0098 with vs 0.0115 without heatmap, difference −0.0017, CI [−0.0073, 0.0041], Wilcoxon p = 0.64,
   H1 not supported (same conclusion as the locked n = 4, p = 0.125). SUS for P05–P08 still to add.
+- `[admin]` (2026-11-30, G2) `extension_n8/` was first written on 2026-11-29 by an inline call of
+  `segreview.study_analysis.analyze(..., out_dir=results/study_kits/extension_n8)`; now `scripts/analyze_study_extension.py`,
+  which reproduces it byte for byte. `study_gain_per_min_diff_strip.png` (slide, 2026-11-24) is made by
+  `scripts/plot_study_diff_strip.py` (byte-identical). SUS for P05–P08 added 2026-11-29 (n = 8 mean 73.8).
 
 ## 2026-10-27: G3 phase 2 starts — learning-curve design, merge, Smart App Control blocks torch
 
