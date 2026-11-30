@@ -5,7 +5,7 @@
 | **Owner** | Rasmus |
 | **Branch** | `rasmus/user-study` |
 | **Where the details are** | [docs/tasks/g2_user_study.md](../tasks/g2_user_study.md), [docs/study/](../study/), `results/study_kits/` |
-| **Last updated** | 2026-11-24 (study done: 4 participants, analysis run once as locked) |
+| **Last updated** | 2026-11-30 (study done: 8 participants; locked primary analysis n = 4 (P01–P04, 2026-11-24), post hoc extension n = 8 (P01–P08, 2026-11-29)) |
 
 How to fill this in: [README.md](README.md). Notes, not report text. Every number with its interval and file path.
 
@@ -27,6 +27,9 @@ Question: does showing the model's uncertainty heatmap help people correct the A
   `17286c8`, before any participant. Changes after the lock (before P01, no data seen) are listed in the plan under
   "Changes after locking"; sessions run commit `42d404d`.
 - Participants: lay people without medical imaging training who have not seen the project; no group members.
+- Extension: one more block (P05–P08) decided 2026-11-29 after the n = 4 result, before any new session; analyzed
+  once as post hoc n = 8 (`scripts/analyze_study_extension.py` → `results/study_kits/extension_n8/`). The n = 4
+  result stays the primary one.
 
 ## 2. Results
 
@@ -65,7 +68,9 @@ computer, in person, no exclusions):
 - Exploratory, SUS (n = 8): mean 73.8, 95 % bootstrap CI [60.6, 85.9], median 81.2; P05–P08: 82.5, 62.5, 52.5,
   87.5 (`extension_n8/study_sus*.csv`). Comments P05–P08: blue marks on the slice bar unclear; bigger brush; a way
   to select an area instead of filling it; "very nice".
-- Session length: P05–P08 took 3–10 minutes per session (mean 0.66 min per scan, vs 1.31 for P01–P04).
+- Session length (from the scan logs, `extension_n8/study_scans.csv`): median seconds per scan P01 121, P02 130,
+  P03 18, P04 54, P05 61, P06 36, P07 20, P08 18. P05–P08 ran back to back on one computer: starts 15:07, 15:19,
+  15:28, 15:32 UTC, 1–3 minutes between the end of one session and the start of the next.
 
 ## 3. What it means, and what it does not show
 
@@ -97,8 +102,11 @@ Already clear from the design and the pilot:
 - Only one pilot (a group member, who knew the project); no second pilot with the final scans and display.
 - 6 scans, all from one dataset (KiTS23) and one model (TotalSegmentator).
 - One round only: no tested version 2 of the interface.
-- The n = 8 extension was decided after the n = 4 result was known, so it is post hoc. Its four sessions were much
-  shorter than the first four (3–10 minutes; see Results).
+- The n = 8 extension was decided after the n = 4 result was known, so it is post hoc.
+- Very short scans in three sessions: P03 (in the primary n = 4), P07 and P08 have a median of 18–20 s per scan
+  (P01–P02: about 2 minutes). Short scans mean few corrections, so Dice gain per minute there rests on little work.
+  The session log has no note explaining it. Rasmus (experimenter) reports no deviations or problems in the P05–P08
+  sessions.
 
 ## 5. Decisions and rejected alternatives
 
@@ -140,13 +148,19 @@ Already clear from the design and the pilot:
 - `results/study_kits/figures/study_gain_per_min_diff_strip.png`: the same data as one dot per participant
   (with − without), wide format for the presentation slide (made 2026-11-24 for the slide; same numbers).
 - Table: H1/H2 from `results/study_kits/study_tests.csv` (n, mean difference with CI, r, p).
-- Optional: a screenshot of the interface with the `contour` display and the red outline.
+- n = 8 (post hoc): `results/study_kits/extension_n8/figures/study_gain_per_min.png`, tables in
+  `results/study_kits/extension_n8/` (made by `scripts/analyze_study_extension.py`).
+- The strip figure is made by `scripts/plot_study_diff_strip.py` (default: the n = 4 data).
+- Interface versions (screenshots, captions): `results/study_kits/figures/interface_versions/`,
+  [rasmus_g2_background.md](rasmus_g2_background.md) section 2; `4a` next to `4b` shows the pilot's effect.
 - Optional: the pilot table (task document, step 3) to show why the scans were changed.
 
 ## 8. Top 3 points for the report
 
 1. No sign that the heatmap helps: with 4 lay participants, Dice gain per minute was lower with the heatmap for all
-   4 (0.0066 vs 0.0125, difference −0.0059, p = 0.125, the smallest possible with n = 4); descriptive only.
+   4 (0.0066 vs 0.0125, difference −0.0059, p = 0.125, the smallest possible with n = 4); descriptive only. The post
+   hoc n = 8 gives the same conclusion (0.0098 vs 0.0115, difference −0.0017, CI [−0.0073, 0.0041], p = 0.64;
+   3 of 8 better with the heatmap).
 2. The pilot changed the study before any data: thin-edge errors were invisible to a lay person (scans replaced),
    and the mask fill and heatmap display were changed so people can see what they correct.
 3. The analysis was locked before the first participant; every change after that is dated and explained, and the
@@ -155,20 +169,24 @@ Already clear from the design and the pilot:
 ## 9. Contribution
 
 - Ran the user study task (owner): pilot participant (T01), display comparison, decisions in section 5.
-- Locked the analysis plan; recruiting and running sessions P01–P04; Google Forms for consent and SUS.
+- Locked the analysis plan; recruiting and running sessions P01–P08; Google Forms for consent and SUS.
 - With Claude Code: SUS scoring and the stopping rule in `src/segreview/study_analysis.py` (with tests), the browser
-  test for saving on every study scan, test updates for the new settings, session guide, consent form, `sus.md`.
+  test for saving on every study scan, test updates for the new settings, session guide, consent form, `sus.md`,
+  the n = 8 extension script, the strip figure script, interface-version screenshots and the background notes.
 
 ## 10. Specific to this part
 
 - Pilots: one pilot (T01, Rasmus, 2026-11-03/04). Showed: time is enough; old scans had invisible thin-edge errors;
   red fill too strong; `full` heatmap hides the border; tumor instruction unclear at first. Changed: scans, mask
   fill, display, guide text (section 5). A short test run (T02, 3 of 6 scans) with the final scans showed no problems.
-- Participants: 4 analyzed (P01–P04), recruited by Rasmus; P01–P02 remotely on their own Windows PCs with a mouse
+- Participants: 8 (P01–P04 primary, P05–P08 extension), all recruited and run by Rasmus; P01–P02 remotely on their own Windows PCs with a mouse
   (P01 in Firefox, kept by a decision before any results), P03–P04 in person on Rasmus's MacBook in Chrome. One
   earlier P03 was lost when the server stopped during scan 6 (excluded, ID reused); the last session day was moved
-  from 2026-11-23 to 2026-11-24 because of it (before any results). One more participant (P05) in the next block
-  was not analyzed (block incomplete). Balancing: 4 types by ID number, analyzed only in complete blocks of 4.
+  from 2026-11-23 to 2026-11-24 because of it (before any results). P05–P08 on 2026-11-29, in person on Rasmus's
+  MacBook with trackpad in Chrome; the first P05 attempt was restarted after the practice scan (no study scan saved,
+  `excluded/P05_restart_1/`). An earlier P05 run by a group member on another computer (2026-11-18) was never
+  looked at and is not used (analysis plan, "Changes after locking"). One SUS row typed as P07 is P06's (fixed by
+  timestamp). Balancing: 4 types by ID number, analyzed only in complete blocks of 4.
 - Feedback to changes: each change in section 5 came from a pilot observation; checked by the pilot looking at the
   same scans again (mask fill) or by comparing the three displays on the demo queue. Not checked with new
   participants (no round 2).
@@ -176,4 +194,5 @@ Already clear from the design and the pilot:
   wish for a tool that fills a circled area instead of painting it (2); the NASA-TLX performance scale
   ("perfect/failure") felt reversed (2); unclear what "Done" applies to; the blue line felt like pressure to paint
   ("I had to color it, otherwise I made a mistake"); red/blue made details hard to see; one did not know zoom
-  existed; one thought only the first slice had to be checked. These are the version-2 list.
+  existed; one thought only the first slice had to be checked. P05–P08 added: blue marks on the slice bar unclear;
+  bigger brush; select an area instead of filling it; "very nice". These are the version-2 list.
