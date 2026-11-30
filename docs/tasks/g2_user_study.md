@@ -223,6 +223,8 @@ A new chat starts by reading this section.)*
 - 2026-11-29: P05–P08 complete (Rasmus, one computer, in person; first P05 attempt restarted after the practice
   scan, `excluded/P05_restart_1/`). n = 8 analysis run once into `results/study_kits/extension_n8/`: H1 p = 0.64,
   not supported (n = 4 locked: p = 0.125). Next action: export SUS form again and add SUS for P05–P08.
+- 2026-11-30: extension script and strip-figure script added (reproduce the committed outputs byte for byte);
+  report notes updated to n = 8.
 - 2026-11-29: SUS for P05–P08 added (n = 8 mean 73.8; one P06 row typed as P07, fixed by timestamp). Background
   theory and interface-version screenshots for the report: `docs/report_notes/rasmus_g2_background.md`,
   `results/study_kits/figures/interface_versions/`.
