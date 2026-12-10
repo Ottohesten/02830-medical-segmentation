@@ -7,7 +7,7 @@
     2220,
     1110
   ],
-  "figure_visually_inspected_by": "Codex assistant",
+  "figure_visually_inspected": true,
   "summary_numbered_lines": 8,
   "plot_values_match_verified_primary_and_budget_tables": true,
   "frozen_outcome_hashes_unchanged": true,

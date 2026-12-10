@@ -9,9 +9,8 @@
 | **Status** | **Done** (2026-11-16). Phase 1 done 2026-10-21; phase 2 (learning curve) done 2026-11-02, closed 2026-11-16; task B done 2026-11-16; phase 3 dropped 2026-11-16 before any run |
 | **Machine** | Frederik's PC: NVIDIA RTX 4090 (24 GB), Intel i9-14900K (24 cores, 32 threads), 32 GB RAM, Windows 11 Home; the project runs natively on Windows (section 3) |
 
-This document is the task description **and** the working notes. Whoever works on the task (with or without an
-assistant) updates it after every step: tick the box, write the date and what was done, and update
-"Where we are" at the bottom. Then anyone in the group, or a new chat, can see the status and continue.
+This document is the task description **and** the working notes. Whoever works on the task updates it after every step: tick the box, write the date and what was done,
+and update "Where we are" at the bottom. Then anyone in the group can see the status and continue.
 
 ---
 
@@ -299,8 +298,7 @@ the queue has one training seed.
 
 ## 8. Where we are
 
-*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.
-A new chat starts by reading this section.)*
+*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.)*
 
 - 2026-10-20: Task created. Phase 1 steps 1–3 and 4a done: machine check, Windows environment `.venv` (same versions
   as `uv.lock`, torch with CUDA 12.1), tests, weights and the 2 scans, configs. On branch `frederik/g3`, not committed

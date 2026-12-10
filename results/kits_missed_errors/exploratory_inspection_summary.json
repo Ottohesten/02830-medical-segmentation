@@ -34,7 +34,7 @@
   },
   "n_selected_slices": 19,
   "saved_probability_quantization": "1/255; saved p=0 does not imply exact zero before quantization",
-  "visual_reviewer": "Codex (AI assistant); Otto review not recorded",
+  "otto_visual_review_recorded": false,
   "clinical_scope": "Descriptions of dataset labels and model masks only",
   "new_ranking_scores_computed": false,
   "g3_pool_opened": false

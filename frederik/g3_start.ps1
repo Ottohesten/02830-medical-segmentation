@@ -1,5 +1,5 @@
-# Starts G3 stages (frederik/g3_chain.ps1) as a process of its own: it keeps running when this window, VS Code or a
-# Claude session is closed, but not when the PC is shut down. Every stage skips finished work, so this is also how a
+# Starts G3 stages (frederik/g3_chain.ps1) as a process of its own: it keeps running when this window or VS Code
+# is closed, but not when the PC is shut down. Every stage skips finished work, so this is also how a
 # stopped chain is continued. Without stages it runs the learning curves.
 #
 #   powershell -ExecutionPolicy Bypass -File frederik\g3_start.ps1               # = curves

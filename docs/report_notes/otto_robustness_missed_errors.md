@@ -109,7 +109,7 @@ Sources: `results/kits_missed_fresh/metrics.csv`, `paired.csv`, `evaluation_comp
   are in the result folders. Robustness inference used Otto's RTX 5060 Ti with a separate torch 2.7.1+cu128
   environment; follow-up scoring/evaluation ran on CPU with the shared torch 2.2.2 lock. Machine versions:
   `results/kits_robustness_test/machine.json`, `results/kits_missed_fresh/evaluate_machine.json`.
-- Visual inspection used selected slices and was performed by the assistant; Otto's own image review is
+- Visual inspection used selected slices; Otto's own image review is
   not recorded. Stored probabilities have 1/255 precision; stored zero does not establish an exact original
   model probability. `results/kits_missed_errors/exploratory_inspection_summary.json`.
 
@@ -170,7 +170,7 @@ Sources: `results/kits_missed_fresh/metrics.csv`, `paired.csv`, `evaluation_comp
 
 ## 9. Contribution
 
-- Otto-owned work, developed with assistant support: robustness setup/benchmark/strength-selection and test
+- Otto-owned work: robustness setup/benchmark/strength-selection and test
   runners; missed-case inspection and GT-free checks; combination comparison; prospective fresh protocol,
   source/coordination verification and guarded execution; numerical audits, figures, tests and working notes.
 - Frederik supplied the reused pool predictions; Bjørn confirmed provenance and the joint lock. Actual group

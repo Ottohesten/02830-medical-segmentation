@@ -1,7 +1,7 @@
 # Runs G3 stages one after another (Frederik's Windows PC; the stages are scripts/g3_run.py's: prepare, test, grid,
 # curves). It stops at the first stage that fails. Every stage skips finished work, so the same command can simply be
 # started again. Usually started with frederik\g3_start.ps1, which runs it as a process of its own (independent of
-# any terminal or Claude session), and stopped with frederik\g3_stop.ps1.
+# any terminal), and stopped with frederik\g3_stop.ps1.
 #
 #   powershell -ExecutionPolicy Bypass -File frederik\g3_chain.ps1 prepare test grid
 #

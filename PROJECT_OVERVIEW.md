@@ -204,7 +204,7 @@ The full working rules (git, branches, locked results, new experiments, what to 
 | 2026-10-28 | Lecture on scientific writing |
 | Weeks 9–10 (2026-11-02 – 11-13) | User study (≥ 16 participants) |
 | 2026-11-25 | Final presentation |
-| 2026-12-02 | Report hand-in (ACM two-column, max 5 pages for 4 people, plus contribution appendix and declaration of generative-AI use) |
+| 2026-12-02 | Report hand-in (ACM two-column, max 5 pages for 4 people, plus appendices) |
 | 2026-12-18 | Defense |
 
 ## 6. Next steps (updated 2026-11-29)

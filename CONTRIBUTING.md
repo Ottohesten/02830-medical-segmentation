@@ -59,7 +59,7 @@ Small files (CSV, figures, logs) go in `results/<name>/` and in git. Big files g
 
 Larger tasks owned by one person have a document in `docs/tasks/` (goal, rules, steps with checkboxes, notes,
 "Where we are"). Whoever works on the task updates it after every step and at the end of every work session, and
-pushes it, so the group can follow and a new session can continue from it.
+pushes it, so the group can follow and anyone can continue from it.
 
 Tasks are sized so the owner can work independently for a longer stretch: the owner makes the decisions within the
 task, and when a step is done, decides on (or proposes) the next improvement instead of waiting for new instructions.
@@ -85,7 +85,7 @@ points, and the owner's own contribution. The headings are in each file; the rul
 
 - **The report is written from the four files together** and split into chapters. Each chapter gets an owner, who
   checks it against the notes and the result files and is responsible for it, also at the exam.
-- **Whoever works on a part (with or without an assistant) keeps that part's file up to date:** when a step gives a
+- **Whoever works on a part keeps that part's file up to date:** when a step gives a
   result or a decision, add it to the report notes in the same work session, next to the log entry and the task
   document.
 - **Write only in your own file**, on your own branch, after getting `main` into it (`git merge main`). Then there

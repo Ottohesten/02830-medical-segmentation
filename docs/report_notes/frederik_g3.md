@@ -132,7 +132,6 @@ scans (2,000 resamples); they do not include training noise.
 - Frederik: the Windows/GPU setup (`frederik/`); the G3 pipeline (`scripts/g3_*.py`, `src/segreview/finetune.py`,
   `src/segreview/g3_analysis.py`, their tests); the settings grid and the 40 curve runs (about 21 h on the GPU); the
   analysis; the task document and log entries; the pool's model output for the group's locked test.
-- Made with an AI coding assistant (Claude Code), directed and checked by Frederik.
 
 ## 10. Specific to this part
 

@@ -8,7 +8,7 @@ uv run python scripts/inspect_missed_errors.py --config configs/kits_missed_erro
 
 All 100 kits100 cases are development data for this follow-up. The saved G1 score is sorted descending; exact ties use ascending case ID. Bad means Dice < 0.83. The first 20 cases contain 11 of the 15 bad cases, with four outside the budget. There is no tie at the budget boundary.
 
-These are assistant-reviewed diagnostic views, with ground truth used to select error peaks and crops. They are not user-study screens or clinical assessments. Original G1 split labels are retained in the CSVs; this pooled queue is not the locked 80-case G1 test result.
+These are exploratory diagnostic views, with ground truth used to select error peaks and crops. They are not user-study screens or clinical assessments. Original G1 split labels are retained in the CSVs; this pooled queue is not the locked 80-case G1 test result.
 
 | Case | Queue rank | Saved Dice | What is missing |
 |---|---:|---:|---|

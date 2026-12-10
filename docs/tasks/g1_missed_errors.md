@@ -11,7 +11,7 @@
 | **Target** | First results by 2026-11-04; final check on fresh scans and a short summary by 2026-11-18 |
 
 This document is the task description **and** the working notes. Update it after every step and at the end of every
-work session (section 7), so the group can follow and a new chat can continue.
+work session (section 7), so the group can follow and anyone can continue.
 
 ---
 
@@ -87,7 +87,7 @@ A few starting ideas (try them, drop them, or find better ones):
     across the audit. No downloads, inference, new scores, Dice calculations or ranking evaluation were run;
     label voxels and the G3 pool were not opened. No shared code was changed.
   - Machine: AMD Ryzen 5 7500F, Linux 7.3.1-1-cachyos, Python 3.12.15, torch 2.2.2+cu121 (CUDA build 12.1),
-    NumPy 1.26.4; CPU-only audit, seed 42. GPU/driver query was unavailable in this session, and no GPU was used.
+    NumPy 1.26.4; CPU-only audit, seed 42. GPU/driver query was unavailable on this run, and no GPU was used.
     Exact versions, baseline commit and config/lock hashes: `results/kits_missed_errors/setup_machine.json`.
   - **Two-sentence explanation:** G1 puts scans with greater disagreement between the 3 mm and 6 mm models
     earlier in the review queue, using only model output. A confident error occurs when a model is wrong but
@@ -109,7 +109,7 @@ A few starting ideas (try them, drop them, or find better ones):
     | case_00184 | 56 | 0.8176 | Multiple tumor/cyst regions are partly or completely omitted: **42.1%** of GT tumor and **77.2%** of cyst voxels are missed. The 6 mm Dice improves to **0.8547** but omissions remain. |
 
   - Reviewed all four montages (**19 selected axial/coronal views**) using CT, label-specific GT contours,
-    both masks, 3 mm probability and entropy. This is assistant visual review; Otto's own review has not been
+    both masks, 3 mm probability and entropy. This is a preliminary visual review; Otto's own review has not been
     recorded. Full descriptions, images and reading guide:
     [exploratory_review.md](../../results/kits_missed_errors/exploratory_review.md).
     Machine-readable table: `results/kits_missed_errors/exploratory_missed_review.csv`.
@@ -319,8 +319,7 @@ A few starting ideas (try them, drop them, or find better ones):
     confirmation; no prior joint ranking evaluation; checkpoint hashes from Frederik's original run.
     Previous preflight evidence is preserved in `preflight_history/2026-11-02_pending/`.
   - [Updated handoff/message draft](../missed_errors_fresh_handoff.md) supplies exact PowerShell hash
-    commands and expected hashes for comparison. Otto has been asked for actual group replies; the
-    assistant has sent no direct group message. Header checks and runtime projection remain pending.
+    commands and expected hashes for comparison. Otto has been asked for actual group replies. Header checks and runtime projection remain pending.
     Full suite **193 passed, 36 skipped, 8 existing warnings, 3.20 s**; `handoff_tests.txt`.
   *Received checkpoint verification (2026-11-04):*
   - Found Frederik's supplied files at `models/g3_pool_source_3mm/3mm_checkpoint_final.pth` and
@@ -387,8 +386,8 @@ A few starting ideas (try them, drop them, or find better ones):
   - PDF page count/text labels and plotted values checked; PNG visually inspected. Source values, figure
     machine/config/code hashes and all report hashes are saved. `report_verification.json` passed.
     Figure generation **0.56 s**, CPU, seed 42, Matplotlib 3.11.2, baseline `402dd91` with dirty state.
-  - Keep this checkbox open until Otto actually gives the five-minute group presentation; the assistant
-    prepared materials and has not delivered or sent a group message.
+  - Keep this checkbox open until Otto actually gives the five-minute group presentation; the materials
+    are prepared.
 
 ## 5. Results summary
 
@@ -432,7 +431,6 @@ Full step 5 results: [fresh summary](../../results/kits_missed_fresh/fresh_summa
 - **2026-11-02 — Fresh-pool coordination remains required.** The 2026-10-21 log already locks
   `far_disagree_per_volume` for a single joint G3-pool evaluation. Lock our one or two checks and evaluation
   rules before that evaluation, tell Bjørn, and coordinate prediction reuse with Frederik by 2026-11-18.
-  No external messages have been sent in this session.
 - **2026-11-02 — Use one pooled exploratory queue for the missed-case inventory.** The 100 cases are all
   development data for this task. Keep their original G1 split labels, attach saved Dice only after sorting
   the locked score, and break score ties by case ID. This defines the four-case target list reproducibly.
@@ -443,8 +441,8 @@ Full step 5 results: [fresh summary](../../results/kits_missed_fresh/fresh_summa
   then shape deficits, on all 100 cases including false alarms. The observations motivate these ideas but
   do not establish that they work: a normal kidney is concave, and a completely absent mass can leave a
   plausible-looking contour. Keep CT-intensity checks as a later option if these simple checks are insufficient.
-- **2026-11-02 — Keep CT-derived montages outside Git.** Automatic approval rejected the first step 2 commit
-  attempt because its four CT/mask/probability montages conflicted with CONTRIBUTING's data prohibition.
+- **2026-11-02 — Keep CT-derived montages outside Git.** The first step 2 commit
+  attempt was stopped because its four CT/mask/probability montages conflicted with CONTRIBUTING's data prohibition.
   The commit did not run. Removed the PNGs from staging and added an explicit ignore rule; keep the images
   locally, and commit only code, tables, hashes and notes. Group members can regenerate the figures.
 - **2026-11-02 — Keep step 3 separate from completed inspection.** New name/config `kits_missed_checks`

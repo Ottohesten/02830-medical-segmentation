@@ -285,7 +285,7 @@ PYTHONPATH=src .venv-gpu/bin/python scripts/benchmark_robustness.py --config con
 
 `PYTHONPATH=src` imports the project code without installing the main project's torch 2.2.2 dependency into
 the GPU environment. Run these commands from the repository root, with access to the NVIDIA device.
-The CUDA driver must work (`nvidia-smi`); an agent sandbox may hide the GPU even when the host driver works.
+The CUDA driver must work (`nvidia-smi`); a sandboxed environment (e.g. a container) may hide the GPU even when the host driver works.
 The cu128 flag is required when installing from this requirements file.
 
 The benchmark runs the first two development IDs in sorted order with both models, each clean and with

@@ -12,7 +12,7 @@
 
 This document is the task description **and** the working notes. Whoever works on the task updates it after every
 step: tick the box, write the date and what was done, and update "Where we are" at the bottom. Then anyone in the
-group, or a new chat, can see the status and continue.
+group can see the status and continue.
 
 ---
 
@@ -185,8 +185,7 @@ with 4). H2 NASA-TLX 32.1 vs 34.6, not tested. SUS 76.3 (CI 52.5–92.5). Files:
 
 ## 7. Where we are
 
-*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.
-A new chat starts by reading this section.)*
+*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.)*
 
 - 2026-10-20: Task created. Next action: step 1.
 - 2026-10-28: Step 1 done (click-through skipped, see notes). Next action: steps 2–3: Rasmus is the pilot

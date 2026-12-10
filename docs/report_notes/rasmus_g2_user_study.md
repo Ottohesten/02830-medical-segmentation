@@ -170,7 +170,7 @@ Already clear from the design and the pilot:
 
 - Ran the user study task (owner): pilot participant (T01), display comparison, decisions in section 5.
 - Locked the analysis plan; recruiting and running sessions P01–P08; Google Forms for consent and SUS.
-- With Claude Code: SUS scoring and the stopping rule in `src/segreview/study_analysis.py` (with tests), the browser
+- Code and documents: SUS scoring and the stopping rule in `src/segreview/study_analysis.py` (with tests), the browser
   test for saving on every study scan, test updates for the new settings, session guide, consent form, `sus.md`,
   the n = 8 extension script, the strip figure script, interface-version screenshots and the background notes.
 

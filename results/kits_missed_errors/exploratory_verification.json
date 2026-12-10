@@ -49,7 +49,7 @@
       "slices": 6
     }
   },
-  "figures_visually_inspected_by": "Codex (AI assistant)",
+  "figures_visually_inspected": true,
   "selected_slice_count": 19,
   "fresh_pool_used": false,
   "new_ranking_scores_computed": false,

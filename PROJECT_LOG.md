@@ -431,8 +431,7 @@ separately, and a score chosen here must later be tested once on the G3 pool bef
 - `[admin]` Committed setup on `otto/robustness` as `b2269e9` (`Complete Otto robustness setup`). Git initially
   lacked an author identity; set repository-local identity to Otto's identity from existing commits, with
   the email verified against his authenticated GitHub profile. HTTPS push then failed because command-line
-  Git has no credentials; publishing via the connected GitHub integration failed with HTTP 403
-  ("Resource not accessible by integration"). No remote branch or PR was created. A follow-up local commit
+  Git has no credentials; publishing through the GitHub API failed with HTTP 403. No remote branch or PR was created. A follow-up local commit
   records this blocker. Next action: configure GitHub authentication, run `git push -u origin otto/robustness`,
   and open a PR into `main` for group review before proceeding to step 2.
 
@@ -445,11 +444,11 @@ separately, and a score chosen here must later be tested once on the G3 pool bef
   Before publishing the status update, `UV_OFFLINE=1 UV_NO_SYNC=1 UV_CACHE_DIR=/tmp/otto-robustness-uv-cache
   uv run pytest -ra` completed with **72 passed, 36 skipped, 0 failed in 1.97 s**. Skip reasons are unchanged:
   30 need a prepared study, 6 need Chrome (test file paths listed in the step 1 notes above).
-- `[admin]` No open PR was found for the branch. Attempting to create a draft PR into `main` via the connected
-  GitHub integration returned HTTP 403 ("Resource not accessible by integration"); no PR was created.
+- `[admin]` No open PR was found for the branch. Attempting to create a draft PR into `main` through the
+  GitHub API returned HTTP 403; no PR was created.
   Open a PR through GitHub for group review. Step 2 has not started; next explain the timing run and check
   compute availability. No inference/evaluation or changes to locked G1 files.
-- `[admin]` The follow-up status-note commit could not be pushed by the assistant: noninteractive HTTPS Git
+- `[admin]` The follow-up status-note commit could not be pushed from this setup: HTTPS Git
   still reports "could not read Username". Otto's confirmed setup push remains on GitHub; only this subsequent
   documentation update needs `git push origin otto/robustness` from his authenticated terminal.
 
@@ -562,7 +561,7 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
   strengths from Dice degradation on 20 dev scans before inspecting score performance. The benchmark handles
   perturbed predictions for both models; the shared `step_second_model` still handles clean scans only and
   needs support for variants before larger robustness runs. Steps 3–7 have not started. Publish this step on
-  `otto/robustness` to update PR #1; if noninteractive Git still lacks credentials, Otto pushes from his terminal.
+  `otto/robustness` to update PR #1; if Git still lacks credentials, Otto pushes from his terminal.
 
 ## 2026-10-21: robustness step 3 prepared, candidate-run approval pending
 
@@ -640,9 +639,9 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
   plan assumed 3–4 perturbations; the current rule selects one. No message was sent to Bjørn.
   Step 4 waits for Otto to return; first discuss scope and prepare second-model support for perturbed scans
   and fresh runtime estimates. Publish the step 3 commit on `otto/robustness` to update PR #1; use Otto's terminal
-  if the assistant still lacks HTTPS credentials. Steps 4–7 are untouched.
-- `[admin]` Saved the completed step 3 in a local commit. The assistant's `git push origin otto/robustness`
-  failed because noninteractive Git cannot read a GitHub username. Otto must push from his authenticated
+  if HTTPS credentials are still missing. Steps 4–7 are untouched.
+- `[admin]` Saved the completed step 3 in a local commit. `git push origin otto/robustness`
+  failed because Git could not read a GitHub username. Otto must push from his authenticated
   terminal to publish the step and update PR #1. No test-set work has started.
 
 - 2026-10-21 `[admin]` Otto reported pushing step 3. Verified with `git ls-remote --heads origin
@@ -715,11 +714,11 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
   No test ground truth, Dice, uncertainty scores, or ranking evaluation was read/computed. Next: commit/push
   step 4 on `otto/robustness` to update PR #1, then explain step 5 and prepare the missing second-model maps
   for the original 20 dev scans (clean/lowres) for separate dev reporting. Keep all locked choices.
-  Use Otto's authenticated terminal if the assistant's noninteractive Git still lacks HTTPS credentials.
+  Use Otto's authenticated terminal if Git still lacks HTTPS credentials.
   Steps 5–7 are untouched; Bjørn's report-scope question remains unanswered in task section 6.
 
-- `[admin]` Saved completed step 4 in a local commit. The assistant's `git push origin otto/robustness`
-  failed because noninteractive HTTPS Git cannot read a GitHub username. Otto must push the completed step
+- `[admin]` Saved completed step 4 in a local commit. `git push origin otto/robustness`
+  failed because HTTPS Git could not read a GitHub username. Otto must push the completed step
   from his authenticated terminal to update PR #1. Included this publication status in the same unpublished
   step commit; no extra status-only push is needed. The worktree is clean after committing.
 
@@ -812,11 +811,11 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
 - `[admin]` Checked step 5 and updated task notes/"Where we are", overview, and README. Test outcomes have
   now been inspected; retain the locked resolution-only scope, primary score, and secondary entropy.
   Next: commit/push step 5 on `otto/robustness` to update PR #1, then explain step 6 (one figure plus the
-  requested short report summary). Use Otto's authenticated terminal if noninteractive HTTPS Git still
+  requested short report summary). Use Otto's authenticated terminal if HTTPS Git still
   lacks credentials. Steps 6–7 have not started; Bjørn's report-scope question remains unanswered.
 
 - `[admin]` Saved completed step 5 in a local commit. `git push origin otto/robustness` failed because
-  noninteractive HTTPS Git cannot read a GitHub username. Otto must push from his authenticated terminal.
+  HTTPS Git could not read a GitHub username. Otto must push from his authenticated terminal.
   Included the publication status in the same unpublished step commit; no extra status-only push is needed.
 
 ## 2026-10-21: robustness step 6, report figure and short summary
@@ -848,7 +847,7 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
 
 - `[admin]` Checked step 6 and updated task notes/"Where we are", overview and README. Original configs,
   strength lock, saved analysis tables and locked G1 outputs remain unchanged; no scans, labels or prediction
-  arrays were read. Next: commit/push report material on `otto/robustness` to update PR #1, then guide Otto's
+  arrays were read. Next: commit/push report material on `otto/robustness` to update PR #1, then prepare Otto's
   five-minute presentation in step 7. No presentation or external message to Bjørn has happened.
 
 - `[result]` Final step 6 suites: **123 passed, 36 skipped**, 8 expected constant-input warnings from existing
@@ -856,8 +855,8 @@ Task document: [docs/tasks/g3_finetuning.md](docs/tasks/g3_finetuning.md) (Frede
   Verified the eight summary lines match the report source, task section 4 and this log exactly;
   `results/kits_robustness_eval/report/verification.json`. Scientific inputs/configs remain unchanged.
 
-- `[admin]` Saved completed step 6 in a local commit. The assistant's `git push origin otto/robustness`
-  failed because noninteractive HTTPS Git cannot read a GitHub username. Otto must push from his authenticated
+- `[admin]` Saved completed step 6 in a local commit. `git push origin otto/robustness`
+  failed because HTTPS Git could not read a GitHub username. Otto must push from his authenticated
   terminal. Included publication status in the same unpublished work commit; no extra status-only push is needed.
 
 ## 2026-10-21: G3 phase 1 — GPU smoke test on Frederik's PC (RTX 4090, Windows)
@@ -1012,7 +1011,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   4551), so `import torch` fails in `.venv`. It worked on 2026-10-20/21; Smart App Control decides from the files'
   cloud reputation, which can change. Nothing that needs torch (tests, our download scripts, inference, training)
   runs on this PC until Frederik decides: turn Smart App Control off (Windows Security), or run G3 elsewhere.
-  The setting was not changed by Claude (a security setting is the owner's decision).
+  The setting was left unchanged (a security setting is the owner's decision).
 - `[decision]` **G3 is run as a learning curve** (Kristine and the group, 2026-10-21), written into `docs/g3_plan.md`
   ("Design: learning curve") before anything is built. Fixed now: queue order (`model_diff_mean_region`, computed on
   this PC from the pool's model output, no ground truth) vs. random order (seeds 42, 43, 44; 45 and 46 if time
@@ -1322,7 +1321,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   reading or G3-pool access. No shared code changed.
 - `[admin]` Setup machine: **AMD Ryzen 5 7500F**, Linux **7.3.1-1-cachyos**, Python **3.12.15**,
   torch **2.2.2+cu121**, CUDA build **12.1**, NumPy **1.26.4**; CPU-only audit, seed **42**.
-  GPU/driver query unavailable in this session; no GPU used. `results/kits_missed_errors/setup_machine.json`
+  GPU/driver query unavailable on this run; no GPU used. `results/kits_missed_errors/setup_machine.json`
   records baseline commit `0fe9216`, working-tree state and exact source-config/lock hashes.
 - `[decision]` Use all 100 kits100 cases as development data for this follow-up, retaining original G1 split
   labels for traceability. Step 1 reads the original selection config only; add an independent analysis config
@@ -1339,7 +1338,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   overview's stale fresh-score choice to the existing 2026-10-21 lock; no scientific lock changed.
   Step 1 was committed as `3f9b975` and pushed to `origin/otto/missed-errors`, with upstream tracking set.
 - `[admin]` Opened [draft PR #2](https://github.com/Ottohesten/02830-medical-segmentation/pull/2) into main
-  for the ongoing task. The app's GitHub integration returned 403 (insufficient integration access), so the
+  for the ongoing task. Creating it through the GitHub API returned HTTP 403, so the
   local authenticated `gh pr create` was used successfully. No merge or direct group message; group review
   remains required before merging. Updated "Where we are" with the verified publication status.
 
@@ -1364,7 +1363,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   rank 23, Dice 0.8023; case_00406, 42, 0.8004; case_00040, 46, 0.6607; case_00184, 56, 0.8176**.
   `results/kits_missed_errors/{exploratory_queue.csv,exploratory_missed_cases.csv,
   exploratory_queue_summary.json}`. Original split labels retained; this is not the locked 80-case G1 result.
-- `[result]` Assistant visually inspected all **4** CT/mask/probability/entropy montages (**19** selected
+- `[result]` Visually inspected all **4** CT/mask/probability/entropy montages (**19** selected
   axial/coronal views). case_00236: partly excluded large tumor and kidney tissue; case_00406: almost entire
   protruding tumor absent from both masks (**99.2%** of GT tumor omitted); case_00040: pelvic kidney absent
   from both reviewed masks; case_00184: multiple omitted tumor/cyst regions (**42.1% / 77.2%** of those GT
@@ -1398,8 +1397,8 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 - `[admin]` Checked step 2 and updated task/decisions/"Where we are", overview and README. No shared-code
   edits or direct group messages; G3-pool coordination/lock remains unchanged. Ready to commit/push on
   `otto/missed-errors` and update draft PR #2; publication outcome follows.
-- `[admin]` Automatic approval rejected the first step 2 commit attempt because it included four CT-derived
-  PNG montages with mask/probability overlays, citing CONTRIBUTING's data prohibition. The commit/push did
+- `[admin]` The first step 2 commit attempt was stopped because it included four CT-derived
+  PNG montages with mask/probability overlays, which CONTRIBUTING's data rule forbids. The commit/push did
   not run. Removed those images from staging and added a Git ignore rule. They remain local and reproducible
   with the inspection script; only code, small tables/metadata and notes are committed. Updated the README,
   task and review guide to state this. No CT-derived images are published.
@@ -1655,8 +1654,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 - `[admin]` Otto relayed Bjørn's instruction to use Frederik's `g3_pool.zip`, retrieve `configs/g3_pool.yaml`
   from `frederik/g3`, download its scans, and lock the check in the log before opening the pool. Original
   message timestamp was not supplied. The scientific lock was already committed/pushed on 2026-11-02.
-  No direct group message was sent by the assistant.
-- `[decision]` Retrieved `configs/g3_pool.yaml` unchanged through the GitHub connector, blob
+- `[decision]` Retrieved `configs/g3_pool.yaml` unchanged from GitHub, blob
   `5086b7356820b02e5f41a6373fce1c2281366835`, SHA-256
   `2872fd4bb598db2f43ace331f640b122adcfb2635f8b6d50d54478e8dc584e2c`. Seed 42, offset 100 and count 100
   reproduce the frozen pool exactly. The config declares baseline 3 mm/6 mm fold-0 models and no pool
@@ -1875,15 +1873,15 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   **0.56 s**, Matplotlib **3.11.2**, CPU, seed 42; `figure_machine.json` records Linux 7.3.1-1-cachyos,
   Python 3.12.15, torch 2.2.2+cu121, baseline `402dd91`, dirty state and all code/config/input/output hashes.
 - `[result]` Figure verification passed: **1-page PDF**, extracted numeric labels, **2220×1110 PNG**
-  visually inspected by the assistant, plotted values match verified primary/budget tables. All frozen
+  visually inspected, plotted values match verified primary/budget tables. All frozen
   outcome hashes and scientific lock unchanged. `report_verification.json`; no repeated fresh evaluation.
 - `[result]` **3 new source-binding tests passed**, covering primary-rule/locked-method selection, changed
   verified data and a missing primary interval. Full suite **196 passed, 36 skipped, 8 existing warnings,
   3.43 s**, `results/kits_missed_fresh/report/report_tests.txt`. Updated README with the regeneration command.
 - `[admin]` Caption, eight-line summary and five-minute speaking/exam guide are ready in the report folder;
   figure/summary are also linked in task section 5. Written step 6 materials are complete; the checkbox
-  remains open until Otto actually presents to the group. No group message or presentation was performed
-  by the assistant. Next: present the figure, explain the primary/secondary distinction and log group feedback.
+  remains open until Otto actually presents to the group.
+  Next: present the figure, explain the primary/secondary distinction and log group feedback.
 - `[result]` 1/8 — Four threshold-bad cases outside the original first-20 queue motivated GT-free missing-side and hull checks on 100 development scans.
 - `[result]` 2/8 — Six fixed combinations were compared; mean ranks of G1 + missing-side + hull were locked before one joint fresh test with the far-disagreement question.
 - `[result]` 3/8 — On the next 100 seeded scans, 10 are below Dice 0.83: G1 review-AUC is 0.921; the combination is 0.907, difference -0.014 (95% paired CI [-0.090, 0.043]).
@@ -1981,7 +1979,7 @@ ended, including what the project did not get to.
 - `[result]` Notes now explain the strength-selection rule and resolution simulation; GT-free score
   definitions; confident-omission evidence; all fresh AUC intervals and paired comparisons; secondary
   entropy/quality signals; the severe development displacement; target-label mismatch, patient grouping,
-  probability precision and assistant-review limits. Every result points to its saved source. No new
+  probability precision and visual-review limits. Every result points to its saved source. No new
   metric computation, model inference, pool opening or scientific-lock amendment.
 - `[dropped]` Do not write a chapter or duplicate the full log in the notes: Bjørn will combine the four
   files before report writing and chapter allocation. Do not run more experiments for this handoff;

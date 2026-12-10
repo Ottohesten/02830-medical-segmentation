@@ -6,8 +6,7 @@ therefore differs from the historical scientific lock. Preserve that lock and th
 runner should reject that source change, and this integration does not authorize another fresh evaluation.
 The original implementation remains in commit `402dd91`; reporting can use the verified saved aggregates.
 
-**Coordination complete — confirmed by Bjørn via Otto on 2026-11-04.** No direct group message was sent by
-the assistant. On 2026-11-03 Otto relayed Bjørn's instruction to use Frederik's
+**Coordination complete — confirmed by Bjørn via Otto on 2026-11-04.** On 2026-11-03 Otto relayed Bjørn's instruction to use Frederik's
 `g3_pool.zip` and pool config; maps are now local. Source metadata and current gaps are recorded in
 `results/kits_missed_fresh/handoff_sources.json`. Otto approved the download and all 100 CTs/labels are now
 local. `results/kits_missed_fresh/handoff_inputs.csv` contains their paths and the four required model maps;

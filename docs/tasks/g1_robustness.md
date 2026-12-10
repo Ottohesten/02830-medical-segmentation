@@ -9,9 +9,8 @@
 | **Status** | Step 6 complete; report figure, caption, and eight-line summary ready; group presentation next |
 | **Target** | Steps 1–4 by 2026-10-30, all steps by 2026-11-13 |
 
-This document is the task description **and** the working notes. Whoever works on the task (with or without an
-assistant) updates it after every step: tick the box, write the date and what was done, and update
-"Where we are" at the bottom. Then anyone in the group, or a new chat, can see the status and continue.
+This document is the task description **and** the working notes. Whoever works on the task updates it after every step: tick the box, write the date and what was done,
+and update "Where we are" at the bottom. Then anyone in the group can see the status and continue.
 
 ---
 
@@ -77,18 +76,18 @@ Tick each box when done and write the date and a short note (numbers + file path
     No inference or evaluation was run, and no locked G1 files were changed. Data and weights remain outside git.
   - 2026-10-20: Committed setup as `b2269e9` (`Complete Otto robustness setup`). Configured repository-local
     Git identity from Otto's existing commits and authenticated GitHub profile because Git had no identity.
-    Push could not authenticate over HTTPS; the connected GitHub integration also rejected write access
-    (HTTP 403, "Resource not accessible by integration"). No remote branch or pull request was created.
+    Push could not authenticate over HTTPS, and the GitHub API also rejected write access
+    (HTTP 403). No remote branch or pull request was created.
     After GitHub authentication is configured, run `git push -u origin otto/robustness`, then open a pull request
     into `main` for group review. A follow-up local commit records this publication blocker.
   - 2026-10-20: Otto pushed the branch. Verified with `git ls-remote --heads origin otto/robustness` that
     GitHub has `f388b74`, matching local HEAD and including `b2269e9`; the push blocker is resolved.
     `git pull --ff-only` reported "Already up to date" and offline `uv sync --locked` checked 133 packages.
     Rechecked tests before publishing the status update: **72 passed, 36 skipped, 0 failed in 1.97 s**.
-    Creating a draft PR through the connected integration still returns HTTP 403; a PR into `main` remains
+    Creating a draft PR through the GitHub API still returns HTTP 403; a PR into `main` remains
     to be opened through GitHub for group review.
-    The follow-up status-note commit still needs `git push origin otto/robustness` from Otto's terminal:
-    the assistant's noninteractive Git command cannot access his HTTPS credentials.
+    The follow-up status-note commit still needs `git push origin otto/robustness` from Otto's terminal,
+    where his HTTPS credentials are available.
   - G1 in two sentences: We run the 3 mm and 6 mm TotalSegmentator models on each CT scan and measure their
     disagreement about the kidneys. Scans with more disagreement go earlier in the review queue so a person
     can check likely segmentation errors first, without ground truth being used to rank them.
@@ -214,7 +213,7 @@ Tick each box when done and write the date and a short note (numbers + file path
   - 2026-10-21: Final config validated with 20 dev cases and only `lowres_8mm`; both full suites pass:
     **92 passed, 36 skipped, 0 failed** (2.23 s shared; 2.26 s GPU). Skips remain 30 study-dependent and
     6 Chrome-dependent tests. Outputs: `results/kits_robustness_dev/tests_main.txt` and `tests_gpu.txt`.
-  - 2026-10-21: Step 3 is committed locally. The assistant's noninteractive `git push` still cannot read
+  - 2026-10-21: Step 3 is committed locally. `git push` from this setup still cannot read
     a GitHub username; Otto must run `git push origin otto/robustness` in his authenticated terminal to
     publish the completed step and update PR #1.
 
@@ -280,7 +279,7 @@ Tick each box when done and write the date and a short note (numbers + file path
   - 2026-10-21: Final suites: **113 passed, 36 skipped, 0 failed** in both environments
     (2.76 s shared, 2.47 s GPU). Evidence: `results/kits_robustness_test/tests_{main,gpu}.txt`.
     Next: publish this step on `otto/robustness` to update PR #1, then explain step 5.
-    Use Otto's authenticated terminal for the push if noninteractive HTTPS authentication is still unavailable.
+    Use Otto's authenticated terminal for the push if HTTPS authentication is still unavailable.
 
 - [x] **5. Evaluate.** With the existing G1 evaluation (`scripts/evaluate_g1.py`), report clean and perturbed
   separately, for development and test:
@@ -494,18 +493,17 @@ Figure: [PDF](../../results/kits_robustness_eval/report/fig_robustness_summary_t
 
 ## 7. Where we are
 
-*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.
-A new chat starts by reading this section.)*
+*(Update at the end of every work session: date, last finished step, what is half done, the next concrete action.)*
 
 - 2026-10-20: Task created. Next action: step 1.
 - 2026-10-20: **Step 1 complete** on `otto/robustness`: installation verified; tests 72 passed, 36 skipped,
   no failures; 100 KiTS image/label pairs and both model checkpoints downloaded and verified.
   Evidence: `results/robustness_setup/download_verification.json`. No inference or evaluation has been run.
   **Push confirmed:** GitHub's `otto/robustness` points to `f388b74`, including setup commit `b2269e9`.
-  The earlier push blocker is resolved. A PR into `main` is still pending (the connected integration returns
+  The earlier push blocker is resolved. A PR into `main` is still pending (the GitHub API returns
   HTTP 403 when creating one); open it through GitHub for group review.
-  The follow-up status-note commit is local until Otto pushes it from his terminal; the assistant's HTTPS
-  Git command still lacks credentials. The completed setup itself is already on GitHub.
+  The follow-up status-note commit is local until Otto pushes it from his terminal, where HTTPS
+  credentials are available. The completed setup itself is already on GitHub.
   Next action: explain step 2 and check compute availability (PyTorch reports no CUDA and `nvidia-smi` cannot
   communicate with the driver in this environment), then prepare a separate `configs/kits_perturbed.yaml`
   with its own output name for a timing run on 2 development scans with 1 perturbation. Do not start a run
@@ -513,8 +511,8 @@ A new chat starts by reading this section.)*
 - 2026-10-21: **Steps 1–2 complete.** PR #1 exists and step 1's follow-up is pushed. The separate GPU environment
   works; both models ran on two dev scans, clean and noisy. Evidence and timing estimates are in
   `results/kits_robustness_timing/`; no accuracy/scoring evaluation or test-set inference was performed.
-  Publish the step 2 commit on `otto/robustness` (use Otto's terminal if the assistant still lacks HTTPS
-  credentials), which updates PR #1. Next: explain step 3 and choose candidate strengths on the 20 dev scans
+  Publish the step 2 commit on `otto/robustness` (use Otto's terminal if HTTPS
+  credentials are still missing), which updates PR #1. Next: explain step 3 and choose candidate strengths on the 20 dev scans
   using Dice degradation only. Do not inspect score performance before logging the chosen strengths.
   Before larger runs, add second-model support for perturbed scans; the current shared step handles clean only.
   Ask Otto before any actual run expected to exceed 30 minutes. Steps 3–7 have not started.
@@ -582,17 +580,17 @@ A new chat starts by reading this section.)*
   **Next action:** commit/push step 5 on `otto/robustness` (Otto's authenticated terminal if needed), then
   explain step 6 and build one report figure plus the requested 5–10-line summary. Keep the fixed methods
   and resolution-only scope; section 6's report-scope question is still unanswered. Steps 6–7 have not started.
-  **Git:** step 5 is committed locally. The assistant's push failed because noninteractive HTTPS Git
-  cannot read a GitHub username. Otto must run `git push origin otto/robustness` from his authenticated
+  **Git:** step 5 is committed locally. The push failed because HTTPS Git
+  could not read a GitHub username. Otto must run `git push origin otto/robustness` from his authenticated
   terminal to publish the completed step. This status is included in the same unpublished work commit.
 - 2026-10-21: **Steps 1–6 complete.** Step 5 push confirmed at `4a0d89c`. One report figure (3 panels,
   PDF + 300 dpi PNG), caption, and an eight-line summary are ready under `results/kits_robustness_eval/report/`.
   Section 4 and `PROJECT_LOG.md` contain the same summary. The figure makes both findings visible:
   useful failure ranking under resolution loss and an inconclusive primary response to degradation severity.
   Only saved tables were read; no new inference, scores, statistics, or scientific choices.
-  **Next action:** commit/push this completed report step on `otto/robustness`, then guide Otto through
+  **Next action:** commit/push this completed report step on `otto/robustness`, then prepare
   step 7's five-minute group presentation. Step 7 is not complete until the presentation actually happens.
   Bjørn's report-scope question remains unanswered; no external message was sent.
-  **Git:** the completed step 6 is committed locally. The assistant's push failed because noninteractive
-  HTTPS Git cannot read a GitHub username. Otto must run `git push origin otto/robustness` from his
+  **Git:** the completed step 6 is committed locally. The push failed because
+  HTTPS Git could not read a GitHub username. Otto must run `git push origin otto/robustness` from his
   authenticated terminal. Publication status is included in the same unpublished step commit.

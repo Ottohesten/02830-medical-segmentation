@@ -9,9 +9,8 @@
     "git_blob_sha": "516fddba6516e5b1b20d1d178d24e89cf29171f8"
   },
   "coordination": {
-    "source": "Otto relayed Bj\u00f8rn's instructions in this conversation on 2026-11-03; original message date not supplied",
+    "source": "Otto relayed Bj\u00f8rn's instructions on 2026-11-03; original message date not supplied",
     "summary": "Use Frederik's g3_pool.zip in data/predictions/g3_pool; retrieve configs/g3_pool.yaml from frederik/g3; lock the check in the log before opening pool outcomes",
-    "direct_messages_sent_by_assistant": false,
     "current_status": "Bjorn explicitly confirmed all remaining facts via Otto on 2026-11-04"
   },
   "limitations": [

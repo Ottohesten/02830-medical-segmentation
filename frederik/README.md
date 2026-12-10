@@ -29,7 +29,7 @@ Git for Windows must be on PATH, so every run can record its git commit in `mach
 ## Long G3 runs
 
 `g3_chain.ps1` runs stages of `scripts/g3_run.py` one after another and stops at the first stage that fails.
-`g3_start.ps1` starts it as a process of its own, so it goes on when the terminal, VS Code or a Claude session is
+`g3_start.ps1` starts it as a process of its own, so it goes on when the terminal or VS Code is
 closed, and `g3_stop.ps1` stops it with everything it started.
 
 ```powershell
