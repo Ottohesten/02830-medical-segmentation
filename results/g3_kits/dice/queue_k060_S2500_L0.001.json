@@ -16,7 +16,7 @@
   "nvidia_driver": "617.14",
   "gpu_compute_capability": "8.9",
   "mps_available": false,
-  "git_commit": "c9f0018bdec9d09111c5f2854cf2b21f6671aa41",
+  "git_commit": "b4a77422764dea0cebeb12c25fbb624d86fa290e",
   "git_uncommitted_changes": true,
   "config": "configs\\g3_kits.yaml",
   "model": "queue_k060_S2500_L0.001",

@@ -975,7 +975,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   weeks late; presentation 2026-11-25). SUS added after each session. Stopping rule: sessions until 2026-11-23,
   analyze the largest multiple of 4 complete participants in ID order; at least 8 are needed for a possible
   p < 0.05. `docs/tasks/g2_user_study.md`, `docs/study/analysis_plan.md`.
-- `[decision]` (2026-11-18 11:35, G2) Analysis plan locked by Rasmus in commit `17286c8e3953`: `contour`, 5 min,
+- `[decision]` (2026-11-18 11:35, G2) Analysis plan locked by Rasmus in commit `9afa1f0ff25a`: `contour`, 5 min,
   `study_kits_v2`, sessions until 2026-11-23, complete groups of 4. Participants: lay people without medical imaging
   training who have not seen the project (widened from fellow students before the lock).
 - `[decision]` (2026-11-18, G2, after the lock, before P01, no data) Sessions also on group members' own computers:
@@ -999,7 +999,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 ## 2026-10-27: G3 phase 2 starts — learning-curve design, merge, Smart App Control blocks torch
 
 - `[admin]` Frederik approved phase 2 (message from the group) and asked for `main` to be merged into `frederik/g3`:
-  merge commit `c9f0018`. Conflicts only in PROJECT_LOG.md and PROJECT_OVERVIEW.md, resolved by keeping both sides
+  merge commit `b4a7742`. Conflicts only in PROJECT_LOG.md and PROJECT_OVERVIEW.md, resolved by keeping both sides
   (log sections in date order).
 - `[admin]` Data from the group's OneDrive moved into place on Frederik's PC: `kits100` → `data/predictions/kits100/`
   (600 files: the 6 maps of all 100 kits100 scans, the same scans as `results/kits100/dice.csv`) and `study_kits` →
@@ -1200,7 +1200,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
 - `[result]` Forgetting: on average every fine-tuned model relabels 1.7–2.2 % of the test voxels the original model
   gives other structures (the control 1.6 %), so most of it comes from fine-tuning itself. Whether these changes are
   errors cannot be checked: KiTS has ground truth only for kidney, tumor and cyst.
-- `[admin]` Logged per run (step 9): config, git commit (`c9f0018` plus the uncommitted G3 code), machine, loss,
+- `[admin]` Logged per run (step 9): config, git commit (`b4a7742` plus the uncommitted G3 code), machine, loss,
   learning rate and time per epoch, the corrected scans and peak memory in `results/g3_kits/training/`; the voxels
   changed per corrected scan in `results/g3_kits/targets_fast.csv`; Dice and forgetting per scan and model in
   `results/g3_kits/dice/`. Not in git (for the OneDrive): the trained models in `data/g3_kits/runs/` (12 GB) and the
@@ -1226,7 +1226,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
     (`results/kits_missed_fresh/lock.json` on `otto/missed-errors`).
   - The code that wrote the output (`scripts/g3_prepare.py`, `src/segreview/{inference,pipeline,uncertainty,data}.py`,
     `configs/g3_pool.yaml`, `configs/kits100.yaml`) was not changed after the run; it is committed unchanged in
-    `de91651`.
+    `4460642`.
 - `[admin]` The locked ranking test has not been run: no review-AUC, Spearman or other ranking metric on the pool, and
   no such file in `results/g3_pool/` or `results/g3_kits/`. The pool's ground truth was used only for (a) G3's
   simulated corrections (allowed, 2026-10-21); their sizes per scan are in `results/g3_kits/targets_fast.csv` and
@@ -1242,7 +1242,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   step 9 ticked, the report notes, the predictions on the OneDrive; (B) what the queue's first pool scans contain,
   now allowed after the joint locked test on the pool (2026-11-04, on `otto/missed-errors`); (C) a phase 3 on the
   first ten scans, Frederik's if wanted.
-- `[admin]` `main` merged into `frederik/g3` (`c8a23b7`, report-notes templates; no conflicts). Step 9 ticked (all
+- `[admin]` `main` merged into `frederik/g3` (`a942b95`, report-notes templates; no conflicts). Step 9 ticked (all
   per-run logging was in place on 2026-11-02). Report notes filled in for phase 2:
   `docs/report_notes/frederik_g3.md`.
 - `[admin]` The curves' predictions (`data/g3_kits/predictions/`: 4,222 files, the development and test predictions
@@ -1285,7 +1285,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
     limitation: Dice against the original model and the share of test scans that get worse.
 - `[decision]` **G3 phase 3 dropped, before any run** (Frederik, the same day). Phase 3 was optional (task C), and
   Frederik chose not to spend another 14 h of training on the PC. Nothing of phase 3 was trained or evaluated.
-  - Its code from `f26c5ee` was removed again: the `phase3` section of `configs/g3_kits.yaml`,
+  - Its code from `cba9ae7` was removed again: the `phase3` section of `configs/g3_kits.yaml`,
     `finetune.phase3_runs`, the `phase3` stage of `scripts/g3_run.py`, `scripts/g3_phase3.py` and
     `g3_analysis.arm_difference_with_ci`. The run code and the config are as they were for phase 2, and
     `frederik/g3_start.ps1` starts the curves stage by default again, as before.
@@ -1296,7 +1296,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
     lead on the bad test scans at *k* = 10 (+0.071) is not checked against training noise.
   - G3 is done: phase 2 and task B.
 - `[admin]` Pull request [#3](https://github.com/Ottohesten/02830-medical-segmentation/pull/3) from `frederik/g3`
-  to `main` opened at `d81a500` (no conflicts with `main`). Its description lists the changes to shared code and why,
+  to `main` opened at `1fb17e2` (no conflicts with `main`). Its description lists the changes to shared code and why,
   what is not changed (`uv.lock`, `pyproject.toml`, locked results, no data) and the test result.
 
 ---
@@ -1661,7 +1661,7 @@ and 2.3 GB of the GPU's memory (games closed). Seed 42.
   ranking evaluation; this is a source declaration, not an independent verification of the uploaded maps.
 - `[result]` Retrieved upstream `results/g3_kits/prepare_machine.json` as
   `results/kits_missed_fresh/source_prepare_machine.json`: Windows 11, Intel i9-14900K, RTX 4090,
-  torch 2.2.2+cu121, Python 3.12.14; reported source `c9f0018` with dirty state, run **2,693 s**.
+  torch 2.2.2+cu121, Python 3.12.14; reported source `b4a7742` with dirty state, run **2,693 s**.
   It does not include checkpoint hashes. `handoff_sources.json` records exact source links/blob IDs and
   evidence limits. Listed upstream result filenames but did not read pool score or GT-result tables.
 - `[result]` Found a branch compatibility issue: local `select_case_ids` ignores `dataset.offset`, unlike
@@ -1914,7 +1914,7 @@ ended, including what the project did not get to.
     features of large-tumor scans (frederik_g3.md).
 - Pilot: which heatmap display mode, and is 5 minutes per scan enough? Then lock the analysis plan.
   - **Status 2026-11-30:** answered. Pilot T01 (2026-11-03) led to the contour display, mask fill 0.2 and 5 minutes
-    per scan (2026-11-04). Analysis plan locked 2026-11-18 in commit `17286c8`, before P01.
+    per scan (2026-11-04). Analysis plan locked 2026-11-18 in commit `9afa1f0`, before P01.
 - Who runs the pilot and sessions; recruit ≥ 16; rooms; fill in `[contact e-mail]` and `[date]` in the consent form;
   where to back up session data.
   - **Status 2026-11-30:** Rasmus ran the pilot and the study; group members ran sessions from home on their own
@@ -1939,7 +1939,7 @@ ended, including what the project did not get to.
 
 ## 2026-11-18: missed-errors PR integration with current main
 
-- `[admin]` Fetched origin and integrated `origin/main` at `b55e807` into `otto/missed-errors` from
+- `[admin]` Fetched origin and integrated `origin/main` at `9594a7a` into `otto/missed-errors` from
   `21a50e7`. Only `PROJECT_OVERVIEW.md` had textual conflicts, in its update date and next steps.
   Kept both G3 completion/task B/phase-3 cancellation and the completed joint fresh ranking test.
   Replaced obsolete instructions to open the pool with review/reporting/presentation next steps.
@@ -1970,7 +1970,7 @@ ended, including what the project did not get to.
 
 - `[admin]` Otto relayed Bjørn's report-notes assignment: fill each owner's own file, no report prose;
   deadline 2026-11-20, then update when new results arrive. Fetched origin and ran `git merge main` on
-  `otto/missed-errors`: already up to date, main `b55e807` is an ancestor. Offline locked sync checked
+  `otto/missed-errors`: already up to date, main `9594a7a` is an ancestor. Offline locked sync checked
   133 packages without downloads/dependency changes.
 - `[decision]` Reviewed the initially filled notes against both task documents, configs, recorded run
   provenance and saved tables. Expanded only `docs/report_notes/otto_robustness_missed_errors.md` within
@@ -2004,7 +2004,7 @@ ended, including what the project did not get to.
 - `[result]` (G2) SUS for P05–P08 added to the post hoc n = 8 analysis: mean 73.8, 95 % bootstrap CI [60.6, 85.9],
   median 81.2 (`results/study_kits/extension_n8/study_sus_summary.csv`). This closes "SUS for P05–P08 still to
   add" in the G2 entry of 2026-11-29 further up.
-- `[admin]` Branch `bjorn/report-base` = `main` (`b8bfb57`) + `rasmus/user-study` (`0d5c4a7`) + `frederik/g3`
-  (`411128a`), so the four report-note files are complete in one place. One conflict, in PROJECT_OVERVIEW.md (next
+- `[admin]` Branch `bjorn/report-base` = `main` (`ef26d52`) + `rasmus/user-study` (`e909cbd`) + `frederik/g3`
+  (`44fe3cf`), so the four report-note files are complete in one place. One conflict, in PROJECT_OVERVIEW.md (next
   steps 5–6), resolved by keeping the `main` wording. `uv run pytest` on the merged branch: 265 passed, 6 skipped
   (MacBook Air, macOS, Python 3.12.15). PROJECT_OVERVIEW.md updated with the G2 status.

@@ -24,8 +24,8 @@ Question: does showing the model's uncertainty heatmap help people correct the A
 - Test: Wilcoxon signed-rank on the per-participant difference (with − without), two-sided, α = 0.05, exact
   p-value; rank-biserial r and mean difference with 95 % bootstrap CI always reported.
 - Fixed beforehand: [docs/study/analysis_plan.md](../study/analysis_plan.md), locked 2026-11-18 11:35 in commit
-  `17286c8`, before any participant. Changes after the lock (before P01, no data seen) are listed in the plan under
-  "Changes after locking"; sessions run commit `42d404d`.
+  `9afa1f0`, before any participant. Changes after the lock (before P01, no data seen) are listed in the plan under
+  "Changes after locking"; sessions run commit `2015ebe`.
 - Participants: lay people without medical imaging training who have not seen the project; no group members.
 - Extension: one more block (P05–P08) decided 2026-11-29 after the n = 4 result, before any new session; analyzed
   once as post hoc n = 8 (`scripts/analyze_study_extension.py` → `results/study_kits/extension_n8/`). The n = 4

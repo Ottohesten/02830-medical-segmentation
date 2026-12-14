@@ -525,7 +525,7 @@ and ideas for what could make the result better.)*
   chapter against them, and update the notes when new results or actual group feedback arrive. The pending
   five-minute presentation remains separate from this completed notes task.
 
-- **2026-11-18 — PR integration:** fetched origin and merged `origin/main` (`b55e807`) into
+- **2026-11-18 — PR integration:** fetched origin and merged `origin/main` (`9594a7a`) into
   `otto/missed-errors`. Only `PROJECT_OVERVIEW.md` had textual conflicts; combined the latest G3 and
   missed-errors statuses and replaced obsolete fresh-test instructions with the completed result.
   Otto's report notes are filled from saved outputs under CONTRIBUTING section 7. Integration checks

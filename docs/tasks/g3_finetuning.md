@@ -127,7 +127,7 @@ Tick each box when done and write the date and a short note (numbers + file path
 ### Phase 2 — the learning curve (go-ahead 2026-10-27; design: [docs/g3_plan.md](../g3_plan.md), "Design: learning curve")
 
 - [x] **1. Merge `main`** into `frederik/g3`.
-  *Notes:* 2026-10-27: merge commit `c9f0018`; conflicts only in PROJECT_LOG.md and PROJECT_OVERVIEW.md (both kept).
+  *Notes:* 2026-10-27: merge commit `b4a7742`; conflicts only in PROJECT_LOG.md and PROJECT_OVERVIEW.md (both kept).
 - [x] **2. Write the new design** into `docs/g3_plan.md`, the log and this document before building.
   *Notes:* 2026-10-27. Owner's choices (log 2026-10-27): seeds 42–44, *k* up to 100, the same steps for all points,
   the 3 mm model for the curves, settings chosen at *k* = 50 in both orders, primary summary fixed.
@@ -184,7 +184,7 @@ not done.
   *Notes:* 2026-11-16: g3_plan.md "Phase 3" and the log. Code: `phase3` in `configs/g3_kits.yaml`,
   `finetune.phase3_runs`, stage `phase3` in `scripts/g3_run.py`, `scripts/g3_phase3.py`,
   `g3_analysis.arm_difference_with_ci`; tests. Planned: 30 new runs (the 12 phase 2 runs at *k* = 10–30 are reused).
-  Later that day phase 3 was dropped and this code removed again (it is in commit `f26c5ee`).
+  Later that day phase 3 was dropped and this code removed again (it is in commit `cba9ae7`).
 - [ ] ~~**3. Run phase 3** (30 runs, about 14 h)~~
   *Notes:* 2026-11-16: dropped before any run (section 6). Nothing was trained.
 - [ ] ~~**4. Analysis**~~
@@ -285,7 +285,7 @@ the queue has one training seed.
   and each arm's three runs); the development and test scans are predicted as in phase 2.
 - 2026-11-16 — Phase 3 dropped, before any run — it was optional for the group (task C), and Frederik chose not to
   spend another 14 h of training on the PC. Phase 2 and task B answer the main question. Its code was removed again
-  (in the history: `f26c5ee`), so the run code is as it was for phase 2. What is lost (limitations in the report): no
+  (in the history: `cba9ae7`), so the run code is as it was for phase 2. What is lost (limitations in the report): no
   points below *k* = 10, and one training seed for the queue.
 
 ## 7. Questions for Bjørn
@@ -309,7 +309,7 @@ the queue has one training seed.
   estimates and disk space (section 5, PROJECT_LOG.md 2026-10-21). Not committed yet. **Next action:** Frederik
   commits and decides on phase 2 (the G3 pipeline with the 6 mm model). Before phase 2 reads ground truth of the
   pool, the group logs which disagreement score is tested on the pool (section 7).
-- 2026-10-27: Phase 2 approved as a learning curve. Done: `main` merged (`c9f0018`), the group's data moved into
+- 2026-10-27: Phase 2 approved as a learning curve. Done: `main` merged (`b4a7742`), the group's data moved into
   `data/`, the design written (g3_plan.md, log). **Blocked:** Windows Smart App Control blocks torch's DLLs, so
   nothing that needs torch runs on this PC. **Next action:** Frederik decides (turn Smart App Control off, or another
   machine); then step 4 (downloads) and step 5 (build).
@@ -335,7 +335,7 @@ the queue has one training seed.
   phase 3 (e.g. more random and queue seeds, since training noise is as large as the difference). The pool's model
   output for the group's locked test exists since 2026-10-27 (`results/g3_pool/scores.csv`,
   `data/predictions/g3_pool/`).
-- 2026-11-16: **Phase 2 closed; task B done; phase 3 ready to run.** `main` merged (`c8a23b7`), step 9 ticked, report
+- 2026-11-16: **Phase 2 closed; task B done; phase 3 ready to run.** `main` merged (`a942b95`), step 9 ticked, report
   notes filled in (`docs/report_notes/frederik_g3.md`), the predictions zipped for the OneDrive
   (`data/g3_kits_predictions.zip`), the pull request text written (no `gh` on this PC). Task B: the queue's first
   scans have very large tumors (section 5). Phase 3 designed and logged before any run; code and tests ready (190

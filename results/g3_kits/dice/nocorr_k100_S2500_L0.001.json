@@ -16,7 +16,7 @@
   "nvidia_driver": "617.14",
   "gpu_compute_capability": "8.9",
   "mps_available": false,
-  "git_commit": "de916517db4028f26e1ae1b11f1aa1679b01da07",
+  "git_commit": "44606420c5c2b0a577dde793b9f7ffe28f0c101d",
   "git_uncommitted_changes": true,
   "config": "configs\\g3_kits.yaml",
   "model": "nocorr_k100_S2500_L0.001",
